@@ -30,6 +30,47 @@ body {
   color: var(--foreground);
 }
 
+[data-winter-style="gold"] .personnel-winter-background {
+  background: radial-gradient(ellipse at 50% 24%, #fff8e9 4%, #eee6d4 52%, #d7cebb);
+}
+
+[data-winter-style="gold"] .personnel-winter-trim {
+  bottom: auto;
+  height: 36px;
+  background:
+    radial-gradient(circle at 13px 10px, #fffdea 0 2.5px, #ffcf52 3.5px, #c57413 4.5px, #ff9a3599 5.5px, transparent 13px) 0 0 / 54px 36px repeat-x,
+    radial-gradient(circle at 40px 18px, #fff6cf 0 2.5px, #ffc24a 3.5px, #ba6913 4.5px, #f9a62f8c 5.5px, transparent 14px) 0 0 / 54px 36px repeat-x,
+    radial-gradient(ellipse 29px 14px at 27px 0, transparent 89%, #705336bd 94% 97%, transparent) 0 0 / 54px 36px repeat-x,
+    linear-gradient(#38231540, transparent 94%);
+}
+
+[data-winter-style="frost"] .personnel-winter-background {
+  background: radial-gradient(ellipse at 50% 28%, #f7fcff 8%, #d5e4ec 57%, #92abbc);
+}
+
+[data-winter-style="frost"] .personnel-winter-trim {
+  background:
+    radial-gradient(ellipse at 0 0, #f6fdffdf 1%, transparent 33%),
+    radial-gradient(ellipse at 100% 0, #f2fcffdf 1%, transparent 29%);
+  box-shadow: inset 0 0 16px #effaffc4, inset 0 0 2px 1px #fff9;
+}
+
+.personnel-snow {
+  mask-image: linear-gradient(black 58%, transparent 93%);
+}
+
+.personnel-snowfall {
+  animation: personnel-snow-fall linear infinite;
+}
+
+.personnel-snow[data-paused="true"] .personnel-snowfall {
+  animation-play-state: paused;
+}
+
+@keyframes personnel-snow-fall {
+  to { transform: translate(var(--snow-drift), 102%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

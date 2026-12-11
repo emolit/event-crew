@@ -11,7 +11,12 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-export default async function PersonnelPage() {
+export default async function PersonnelPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ winter?: string | string[] }>;
+} = {}) {
+  const winterStyle = (await searchParams)?.winter === "frost" ? "frost" : "gold";
   const content = await getPublicContent();
   return (
     <div className="bg-[color:var(--foreground)] text-white">
@@ -26,7 +31,7 @@ export default async function PersonnelPage() {
             </p>
           </div>
           <div className="mt-10 lg:mt-14">
-            <PersonnelGrid personnel={content.personnel} />
+            <PersonnelGrid personnel={content.personnel} winterStyle={winterStyle} />
           </div>
         </section>
         <ContactForm />

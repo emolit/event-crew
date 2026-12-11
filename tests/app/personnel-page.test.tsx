@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import PersonnelPage from "@/app/personnel/page";
+import PersonnelGrid from "@/components/PersonnelGrid";
 import { services } from "@/data/services";
 import { vi } from "vitest";
 import { publicContentFixture } from "@/tests/fixtures/public-content";
@@ -29,11 +30,30 @@ describe("Personnel page", () => {
     for (const service of services) {
       const card = within(list).getByRole("listitem", { name: service.name });
       const imageSource = within(card).getByRole("img", { name: service.alt }).getAttribute("src") ?? "";
-      expect(decodeURIComponent(imageSource)).toContain(service.image);
+      expect(decodeURIComponent(imageSource)).toBe(`/images/services/winter/personnel-${service.id}.webp`);
       expect(within(card).getByRole("button", { name: `Подробнее: ${service.name}` })).toHaveAttribute("aria-expanded", "false");
     }
 
     expect(within(list).queryByText(/₽\/час/i)).not.toBeInTheDocument();
+  });
+
+  it("uses the portrait uploaded through the admin panel when it replaces a stock image", () => {
+    const [helper] = publicContentFixture.personnel;
+    render(<PersonnelGrid personnel={[{ ...helper, image: "/media/custom-portrait" }]} />);
+
+    expect(screen.getByRole("img", { name: helper.alt })).toHaveAttribute("src", "/media/custom-portrait");
+  });
+
+  it("uses golden lights by default and opens the frosted variant with the same portraits", async () => {
+    const regular = render(await PersonnelPage());
+    const getHelperCard = () => screen.getByRole("button", { name: "Подробнее: Хелперы" });
+    expect(getHelperCard()).toHaveAttribute("data-winter-style", "gold");
+    const portrait = within(getHelperCard()).getByRole("img").getAttribute("src");
+    regular.unmount();
+
+    render(await PersonnelPage({ searchParams: Promise.resolve({ winter: "frost" }) }));
+    expect(getHelperCard()).toHaveAttribute("data-winter-style", "frost");
+    expect(within(getHelperCard()).getByRole("img")).toHaveAttribute("src", portrait);
   });
 
   it("uses one calm studio treatment and equal proportions for every front card", async () => {
