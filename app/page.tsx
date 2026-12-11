@@ -3,6 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import HomeSnow from "@/components/HomeSnow";
 import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import { getPublicContent } from "@/lib/content/repository";
@@ -21,6 +22,7 @@ export default async function Home() {
         <ContactForm />
       </main>
       <Footer clients={content.clients} content={content.footer} />
+      <HomeSnow />
     </div>
   );
 }

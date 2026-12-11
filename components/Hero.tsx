@@ -21,6 +21,7 @@ export default function Hero({ content }: { content: HomepageContent }) {
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.86)_0%,rgba(0,0,0,0.66)_48%,rgba(0,0,0,0.34)_100%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
+      <div aria-hidden="true" className="home-gold-light pointer-events-none absolute inset-0 -z-10" />
 
       <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col px-5 pb-5 pt-28 sm:px-8 sm:pb-7 lg:px-12 lg:pt-32">
         <div className="flex flex-1 items-center py-5 sm:py-8">

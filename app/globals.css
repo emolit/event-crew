@@ -30,6 +30,47 @@ body {
   color: var(--foreground);
 }
 
+.home-gold-light {
+  background:
+    radial-gradient(circle at 88% 21%, #ffdb77bb 0, #f8b64067 8px, transparent 26px),
+    radial-gradient(circle at 94% 31%, #ffd989aa 0, #eea12d57 5px, transparent 21px),
+    radial-gradient(circle at 77% 27%, #ffe1a199 0, #ffd25e44 10px, transparent 26px),
+    radial-gradient(circle at 83% 36%, #ffcf6790 0, #ffc2534f 13px, transparent 33px),
+    radial-gradient(circle at 95% 56%, #f8c46c88, #e59b3d48 13px, transparent 34px),
+    radial-gradient(ellipse at 92% 23%, #f49b2555, transparent 48%);
+}
+
+.home-snow {
+  mask-image: linear-gradient(90deg, #000c, #0007 16%, transparent 36% 57%, #000b 81%, #000e);
+}
+
+.home-snow-toggle {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.home-snow-flake {
+  animation: home-snow-fall linear infinite;
+}
+
+.home-snow-flake::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px #445d7e90;
+}
+
+.home-snow[data-paused="true"] .home-snow-flake {
+  animation-play-state: paused;
+}
+
+@keyframes home-snow-fall {
+  to { transform: translate(var(--snow-drift), 102%); }
+}
+
 [data-winter-style="gold"] .personnel-winter-background {
   background: radial-gradient(ellipse at 50% 24%, #fff8e9 4%, #eee6d4 52%, #d7cebb);
 }

@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import Home from "@/app/page";
 import { publicContentFixture } from "@/tests/fixtures/public-content";
@@ -18,4 +19,15 @@ it("renders the inquiry form immediately before the footer", async () => {
   expect(contact?.closest("main")?.nextElementSibling).toBe(container.querySelector("#contacts"));
 
   expect(container.querySelector("#clients")).not.toBeInTheDocument();
+});
+
+it("lets visitors pause and resume the homepage snowfall", async () => {
+  const user = userEvent.setup();
+  render(await Home());
+  const pause = screen.getByRole("button", { name: "Пауза снега" });
+  expect(pause).toHaveAttribute("aria-pressed", "false");
+  await user.click(pause);
+  expect(pause).toHaveAttribute("aria-pressed", "true");
+  await user.click(pause);
+  expect(pause).toHaveAttribute("aria-pressed", "false");
 });
